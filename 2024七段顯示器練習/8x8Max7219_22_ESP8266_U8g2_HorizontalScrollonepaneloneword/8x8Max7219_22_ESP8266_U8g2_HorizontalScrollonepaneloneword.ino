@@ -1,0 +1,20 @@
+#include <Arduino.h>
+#include <U8g2lib.h>
+
+U8G2_MAX7219_32X8_F_4W_SW_SPI u8g2(U8G2_R1, /* clock=*/D6, /* data=*/D7, /* cs=*/D5, /* dc=*/U8X8_PIN_NONE, /* reset=*/U8X8_PIN_NONE);
+
+char number[] = "ABCDE";
+void setup(void) {
+  u8g2.begin();
+}
+
+void loop(void) {
+  u8g2.setFont(u8g2_font_amstrad_cpc_extended_8f);
+  for (int i = 8; i >= -8; i--) {
+    u8g2.clearBuffer();
+    u8g2.setCursor(i, 8);
+    u8g2.print(number[0]);
+    u8g2.sendBuffer();
+    delay(500);
+  }
+}
